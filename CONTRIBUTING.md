@@ -10,7 +10,8 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). For rep
 
 - **New checks / standards** — extend `skills/security-conventions/` (e.g. a new OWASP/CWE mapping, a stack-specific taint pattern, a new scanner in `scanners.md`).
 - **Persona improvements** — sharpen an agent in `agents/` (advisor, whitebox, blackbox-dast, ceh, owasp, threat-modeler).
-- **New scope/command** — add or refine a `commands/*.md` orchestrator.
+- **New scope** — add or refine a `skills/<scope>/SKILL.md` orchestrator. An injected `` !`cmd` `` must always exit 0 (`|| true`), or the scope aborts before the model runs.
+- **Evals** — a behavior change comes with a case in `evals/` that fails without it. Never weaken the authorization-gate case.
 - **Docs** — README / this guide.
 - **Bugs & ideas** — open an issue (templates provided).
 
@@ -19,7 +20,8 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). For rep
 ```text
 .claude-plugin/   plugin.json + marketplace.json
 agents/           6 persona subagents
-commands/         8 scope commands (diff, project, stride, url, site, api, apis, audit)
+skills/<scope>/   8 scope orchestrators (diff, project, stride, url, site, api, apis, audit)
+evals/            claude plugin eval cases
 skills/security-conventions/   SKILL.md (router) + topic files
                   (authorization, dast-browser, site-scan, scanners, owasp, ceh, stride, whitebox, api-testing)
 ```

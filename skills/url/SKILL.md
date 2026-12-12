@@ -1,4 +1,5 @@
 ---
+name: url
 description: Black-box DAST of a running URL — AI-driven browser crawl + active attack testing (Acunetix-style) via the Playwright MCP, plus CLI DAST tools. REQUIRES explicit per-host authorization before any active probe.
 argument-hint: <url> (you will be asked to confirm authorization)
 ---

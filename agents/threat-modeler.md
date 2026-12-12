@@ -4,6 +4,9 @@ description: Architectural threat modeler — builds a data-flow diagram with tr
 tools: Read, Grep, Glob, Bash, WebFetch, Skill
 model: opus
 effort: high
+maxTurns: 30
+experimental:
+  cacheTtl: 1h
 color: purple
 ---
 

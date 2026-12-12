@@ -1,4 +1,5 @@
 ---
+name: stride
 description: STRIDE architectural threat model — build a data-flow diagram with trust boundaries and enumerate threats by design (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege), each mapped to a mitigation. Design-level, read-only, no network.
 argument-hint: [subsystem or feature — defaults to the whole app]
 ---

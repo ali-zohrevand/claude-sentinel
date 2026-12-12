@@ -1,4 +1,5 @@
 ---
+name: site
 description: Whole-website DAST — deep-crawl an entire running site (Acunetix-style) with the Playwright AI browser, then active-test the full attack surface across every page and endpoint. REQUIRES explicit per-host authorization. Rate-limited, scope-locked, read-only on the filesystem.
 argument-hint: <url> [--max-pages N] [--depth D] [--auth creds] (asks for authorization)
 ---

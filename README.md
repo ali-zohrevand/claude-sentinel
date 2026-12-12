@@ -103,13 +103,15 @@ Six subagents (in `agents/`), all `model: opus`, all **read-only** (they report,
 | `owasp-reviewer` | Read, Grep, Glob, Bash, Skill | OWASP Top 10 + API Top 10 + LLM Top 10 tagging + compliance coverage table |
 | `threat-modeler` | Read, Grep, Glob, Bash, WebFetch, Skill | STRIDE: data-flow diagram + trust boundaries + threat table. Design-level, no network |
 
-Models use the `opus` alias (never a pinned id). Override every subagent with `CLAUDE_CODE_SUBAGENT_MODEL=opus` if desired.
+Models use the `opus` alias (never a pinned id). Override every subagent with `CLAUDE_CODE_SUBAGENT_MODEL=opus` if desired. Every persona has a turn cap and a 1-hour prompt-cache TTL.
+
+**How a static review stays cheap and trustworthy.** The orchestrator writes the diff and a brief to its scratchpad once and passes the paths, so no diff is pasted into a delegation. A cost gate picks the lane: no code changed → secrets scan only, no personas; a small diff → `whitebox-checker` alone; API or LLM code, or the whole project → the full fan-out. Every Critical/High finding is then checked by a fresh `whitebox-checker` in validator mode, which tries to refute it; refuted findings are dropped and a NO-GO needs a confirmed blocker.
 
 ---
 
 ## Coverage
 
-OWASP Top 10 (2021/2025), OWASP API Top 10 (2023), OWASP LLM/GenAI Top 10 (2025); full CEH methodology; **STRIDE** architectural threat modeling; injection / RCE / command execution / SSRF / deserialization; broken access control & IDOR/BOLA; auth, session & JWT; crypto failures; security misconfiguration & headers; secrets (code + git history); dependency CVEs + SBOM; and AI/LLM prompt-injection & excessive agency.
+OWASP Top 10 (2025, with the 2021 mapping for older policies), OWASP API Top 10 (2023), OWASP LLM/GenAI Top 10 (2025); full CEH methodology; **STRIDE** architectural threat modeling; injection / RCE / command execution / SSRF / deserialization; broken access control & IDOR/BOLA; auth, session & JWT; crypto failures; security misconfiguration & headers; secrets (code + git history); dependency CVEs + SBOM; and AI/LLM prompt-injection & excessive agency.
 
 ---
 
@@ -193,7 +195,8 @@ Architectural, find-threats-by-design analysis (no network). The `threat-modeler
 ```text
 .claude-plugin/   plugin.json + marketplace.json
 agents/           6 persona subagents
-commands/         8 scope commands
+skills/<scope>/   8 scope orchestrators (diff, project, stride, url, site, api, apis, audit), one SKILL.md each
+evals/            `claude plugin eval` cases (injection caught, docs-only cost gate, authorization gate)
 skills/security-conventions/   SKILL.md + authorization, dast-browser, site-scan,
                                scanners, owasp, ceh, stride, whitebox, api-testing
 ```

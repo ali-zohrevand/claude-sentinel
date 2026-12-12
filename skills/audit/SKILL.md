@@ -1,4 +1,5 @@
 ---
+name: audit
 description: Natural-language security router — say what you want ("check my latest changes", "scan the whole project", "check this url", "audit all my APIs") and it dispatches the right sentinel scope. Asks one clarifying question when intent is ambiguous.
 argument-hint: <plain-English security request>
 ---

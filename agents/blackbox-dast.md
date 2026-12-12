@@ -4,6 +4,9 @@ description: Black-box dynamic security tester — drives a real browser (Playwr
 disallowedTools: Edit, Write, NotebookEdit
 model: opus
 effort: high
+maxTurns: 150
+experimental:
+  cacheTtl: 1h
 color: red
 ---
 
